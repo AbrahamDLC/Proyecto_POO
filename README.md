@@ -5,7 +5,7 @@ El presente proyecto fue desarrollado en lenguaje **JAVA** y tiene como finalida
 
 ## MÉTODOS IMPLEMENTADOS
 
-Los métodos desarrollados se dividen en 3 apartados
+Los métodos desarrollados se dividen en 4 unidades
 
 ## SOLUCIÓN NUMÉRICA DE ECUACIONES DE UNA SOLA VARIABLE
 - Método de bisección
@@ -17,7 +17,12 @@ Los métodos desarrollados se dividen en 3 apartados
 - Método de Jacobi
 - Método de Gauss-Seidel
 ## FACTORIZACIÓN LU
-- Método Cholesky
+- Método Crout
 - Método Doolittle
 
-# NOTA: CONSULTE LA GUÍA COMPLETA DEL PROGRAMA DESARROLLADO EN EL APARTADO DE WIKI, QUE SE ENCUENTRA EN EL PANEL SUPERIOR DEL REPOSITORIO
+## VALORES Y VECTORES PROPIOS
+
+- Método de la potencia
+- Método de la potencia inversa
+
+# NOTA: CONSULTE LA GUÍA COMPLETA DEL PROGRAMA DESARROLLADO EN EL APARTADO DE 'WIKI', QUE SE ENCUENTRA EN EL PANEL SUPERIOR DEL REPOSITORIO
