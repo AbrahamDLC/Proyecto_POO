@@ -98,7 +98,7 @@ public class PanelDoolittle extends JPanel {
     //Panel opciones
     JPanel panelOpciones;
     private JButton btnLimpiar;
-    private JButton btnCaclular;
+    private JButton btnCalcular;
     private JButton btnSalir;
     private JButton btnMostrarLU;
     private JButton btnRegresar;
@@ -145,7 +145,7 @@ public class PanelDoolittle extends JPanel {
         lbTitulo.setForeground(Color.WHITE);//Color de la letra
         lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         lbTitulo.setVerticalAlignment(SwingConstants.CENTER);
-        panelTitulo.setBackground(new Color(0, 82, 158));
+        panelTitulo.setBackground(new Color(29, 70, 115));
         panelTitulo.setLayout(new BorderLayout());
         panelTitulo.add(lbTitulo, BorderLayout.CENTER);
 
@@ -238,17 +238,20 @@ public class PanelDoolittle extends JPanel {
         btnSalir = new JButton("REGRESAR");
         btnLimpiar = new JButton("LIMPIAR");
         btnLimpiar.addActionListener(e -> btnLimpiar());
-        btnCaclular = new JButton("CALCULAR");
-        btnCaclular.addActionListener(e -> btnCalcular());
+        btnCalcular = new JButton("CALCULAR");
+        btnCalcular.addActionListener(e -> btnCalcular());
         btnMostrarLU = new JButton("MOSTRAR LU");
         btnMostrarLU.addActionListener(e -> btnMostrarLU());
         btnRegresar = new JButton("REGRESAR");
         btnRegresar.addActionListener(e -> btnRegresar());
 
+        btnSalir.setForeground(Color.RED);
+        btnCalcular.setForeground(new Color(16, 96, 6));
+
 
         panelOpciones.add(btnSalir);
         panelOpciones.add(btnLimpiar);
-        panelOpciones.add(btnCaclular);
+        panelOpciones.add(btnCalcular);
 
         //Definir el tamanio de todos los paneles
         panelTitulo.setPreferredSize(new Dimension(800, 90));
@@ -345,7 +348,7 @@ public class PanelDoolittle extends JPanel {
 
         panelOpciones.remove(btnMostrarLU);
         panelOpciones.remove(btnLimpiar);
-        panelOpciones.remove(btnCaclular);
+        panelOpciones.remove(btnCalcular);
         panelOpciones.remove(btnSalir);
         panelOpciones.add(btnRegresar);
         panelOpciones.revalidate();
@@ -362,7 +365,7 @@ public class PanelDoolittle extends JPanel {
         panelOpciones.remove(btnRegresar);
         panelOpciones.add(btnSalir);
         panelOpciones.add(btnLimpiar);
-        panelOpciones.add(btnCaclular);
+        panelOpciones.add(btnCalcular);
         panelOpciones.add(btnMostrarLU);
         panelOpciones.revalidate();
         panelOpciones.repaint();

@@ -10,9 +10,18 @@ public class Jacobi {
     private double[] solucionFinal;   // última aproximación
     private int iteracionesUsadas;
 
-    public boolean estrictaDominante(Matriz m) {
-        double[][] matriz = m.getMatriz();
-        int n = m.getN();
+    public String[] jacobi(double[][] matrizInput) {
+        funcionJacobi(matrizInput);
+
+        String[] vectorSolucionStr = new String[solucionFinal.length];
+        for (int i = 0; i < solucionFinal.length; i++) {
+            vectorSolucionStr[i] = String.format("%.4f", solucionFinal[i]);
+        }
+        return vectorSolucionStr;
+    }
+
+    public boolean estrictaDominante(double[][] matriz) {
+        int n = matriz.length;
         for (int i = 0; i < n; i++) {
             double suma = 0;
             for (int j = 0; j < n; j++) {
@@ -23,12 +32,11 @@ public class Jacobi {
         return true;
     }
 
-    public ArrayList<double[]> funcionJacobi(Matriz m) {
-        if (!estrictaDominante(m))
+    public ArrayList<double[]> funcionJacobi(double[][] A) {
+        if (!estrictaDominante(A))
             throw new IllegalArgumentException("La matriz no es estrictamente dominante");
 
-        double[][] A = m.getMatriz();
-        int n = m.getN();
+        int n = A.length;
 
         double[] xAnterior = new double[n];
         double[] xSiguiente = new double[n];
@@ -80,9 +88,18 @@ public class Jacobi {
         }
 
         this.solucionFinal = xSiguiente.clone();
-        this.iteracionesUsadas = iter; // Ahora sí, exactamente las iteraciones realizadas
+        this.iteracionesUsadas = iter;
         return tabla;
     }
+
+    public boolean estrictaDominante(Matriz m) {
+        return estrictaDominante(m.getMatriz());
+    }
+
+    public ArrayList<double[]> funcionJacobi(Matriz m) {
+        return funcionJacobi(m.getMatriz());
+    }
+
     public double[] getSolucionFinal() { return solucionFinal; }
     public int getIteracionesUsadas()  { return iteracionesUsadas; }
 }

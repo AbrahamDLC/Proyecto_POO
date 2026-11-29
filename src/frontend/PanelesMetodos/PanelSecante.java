@@ -13,15 +13,14 @@ public class PanelSecante extends JPanel{
     //Panel Seleccion Ejemplo
     private JComboBox<String> cbEjemplos;
     private JLabel lbEjemplos;
-    private JButton btnSeleccionar;
     //Panel descripcion
     private JLabel lbDescripcion;
     private JTextArea txtDescripcion;
     //Panel Caputra de datos
     private JLabel lbValorInicial1;
-    private JTextArea txtValorInicial1;
+    private JTextField txtValorInicial1;
     private JLabel lbValorInicial2;
-    private JTextArea txtValorInicial2;
+    private JTextField txtValorInicial2;
     private JButton btnCalcular;
     //Panel modelo
     private JTable tablaBiseccion;
@@ -30,7 +29,7 @@ public class PanelSecante extends JPanel{
     private JButton btnBorrar;
     private JButton btnSalir;
     private JLabel lbSolucion;
-    private JTextArea txtSolucion;
+    private JTextField txtSolucion;
 
     //Instanceamos el metodo a usar
     MetodoSecante secante = new MetodoSecante();
@@ -74,12 +73,11 @@ public class PanelSecante extends JPanel{
         lbTitulo.setForeground(Color.WHITE);//Color de la letra
         lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         lbTitulo.setVerticalAlignment(SwingConstants.CENTER);
-        panelTitulo.setBackground(new Color(0, 82, 158));
+        panelTitulo.setBackground(new Color(29, 70, 115));
         panelTitulo.setLayout(new BorderLayout());
         panelTitulo.add(lbTitulo, BorderLayout.CENTER);
 
         //*PANEL SELECCION EJEMPLO*//
-        panelEjemplos.setLayout(new BorderLayout());
         panelEjemplos.setLayout(new BorderLayout());
         panelEjemplos.setBackground(new Color(233, 235, 240));
         panelEjemplos.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
@@ -91,13 +89,11 @@ public class PanelSecante extends JPanel{
             cbEjemplos.addItem("<html>" + funciones[i] + "</html>");
         }
         lbEjemplos = new JLabel("Ejemplos: ");
-        btnSeleccionar = new JButton("SELECCIONAR");
-        //btnSeleccionar
-        btnSeleccionar.addActionListener(e -> btnSeleccionarAction(funciones));
+        //La descripcion se actualiza al elegir una opcion del combo
+        cbEjemplos.addActionListener(e -> btnSeleccionarAction(funciones));
 
         panelEjemplos.add(lbEjemplos, BorderLayout.WEST);
         panelEjemplos.add(cbEjemplos, BorderLayout.CENTER);
-        panelEjemplos.add(btnSeleccionar, BorderLayout.EAST);
 
         //*PANEL DESCRIPCION*//
         panelDescripcion.setLayout(new BorderLayout());
@@ -110,26 +106,23 @@ public class PanelSecante extends JPanel{
         panelDescripcion.add(lbDescripcion, BorderLayout.CENTER);
 
         //*PANEL CAPTURA DE DATOS*//
-        panelCapturaDatos.setLayout(new BoxLayout(panelCapturaDatos, BoxLayout.X_AXIS));
+        panelCapturaDatos.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
         panelCapturaDatos.setBackground(new Color(233, 235, 240));
         panelCapturaDatos.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
         lbValorInicial1 = new JLabel("Valor inicial: ");
-        txtValorInicial1 = new JTextArea();
+        txtValorInicial1 = new JTextField(8);
         lbValorInicial2 = new JLabel("Segundo valor: ");
-        txtValorInicial2 = new JTextArea();
-        btnCalcular = new JButton("CALCULAR");
+        txtValorInicial2 = new JTextField(8);
+
         panelCapturaDatos.add(lbValorInicial1);
         panelCapturaDatos.add(txtValorInicial1);
         panelCapturaDatos.add(lbValorInicial2);
         panelCapturaDatos.add(txtValorInicial2);
-        panelCapturaDatos.add(btnCalcular);
-
-        btnCalcular.addActionListener(e -> btnCalcularAction());
 
         //Panel tabla
         panelTabla.setLayout(new BorderLayout());
         panelTabla.setBackground(new Color(233,235,240));
-        panelTabla.setBorder(BorderFactory.createEmptyBorder(10, 60, 10, 60));
+        panelTabla.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
 
         String[] columnas = {"n","xn","f(xn)"};
         modelo  = new DefaultTableModel(columnas,0);
@@ -147,32 +140,35 @@ public class PanelSecante extends JPanel{
         panelFinal.add(panelOpciones);
 
         //*Panel opciones*/
-        panelOpciones.setLayout(new BorderLayout());
+        panelOpciones.setLayout(new FlowLayout(FlowLayout.RIGHT,10,0));
         panelOpciones.setBackground(new Color(233,235,240));
-        panelOpciones.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+        panelOpciones.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
 
         btnBorrar = new JButton("BORRAR");
+        btnCalcular = new JButton("CALCULAR");
         btnSalir = new JButton("REGRESAR");
+        btnSalir.setForeground(Color.RED);
+        btnCalcular.setForeground(new Color(16, 96, 6));
 
         btnBorrar.addActionListener(e -> btnBorrarAction());
+        btnCalcular.addActionListener(e -> btnCalcularAction());
 
-        panelOpciones.add(btnSalir,BorderLayout.WEST);
-        panelOpciones.add(btnBorrar,BorderLayout.EAST);
+        panelOpciones.add(btnSalir);
+        panelOpciones.add(btnBorrar);
+        panelOpciones.add(btnCalcular);
         //*Panel Solucion*/
         panelSolucion.setLayout(new BoxLayout(panelSolucion,BoxLayout.X_AXIS));
         panelSolucion.setBackground(new Color(233,235,240));
-        panelSolucion.setBorder(BorderFactory.createEmptyBorder(20, 50, 20, 50));
+        panelSolucion.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 0));
 
         lbSolucion = new JLabel("Solución: ");
-        txtSolucion = new JTextArea("");
-        txtSolucion.setFocusable(false); // quita el cursor parpadeante
-        txtSolucion.setLineWrap(true);//Ajusta automaticamente el texto al ancho disponible
-        txtSolucion.setWrapStyleWord(true);//Evita cortar palabras a la mitad
+        txtSolucion = new JTextField(8);
+        txtSolucion.setFocusable(false);
         txtSolucion.setEditable(false);
         txtSolucion.setFont(new Font("Arial",Font.PLAIN,13));
 
-        panelSolucion.add(lbSolucion,BorderLayout.WEST);
-        panelSolucion.add(txtSolucion,BorderLayout.EAST);
+        panelSolucion.add(lbSolucion);
+        panelSolucion.add(txtSolucion);
 
         //Definir el tamanio de todos los paneles
         panelTitulo.setPreferredSize(new Dimension(800, 90));
@@ -208,7 +204,7 @@ public class PanelSecante extends JPanel{
         if (itemSeleccionado > 0 && itemSeleccionado <= funciones.length){
             lbDescripcion.setText("<html> Solución de "+funciones[itemSeleccionado - 1]+" por el metodo de biseccion, ingrese valores para continuar: </html>");
         }else{
-            lbDescripcion.setText("Ingrese una opcion valida");
+            lbDescripcion.setText("");
         }
     }
     public void btnCalcularAction(){

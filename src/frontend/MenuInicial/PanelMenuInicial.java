@@ -1,156 +1,128 @@
 package frontend.MenuInicial;
 
+import org.apache.commons.math3.analysis.function.Constant;
+
 import java.awt.*;
+import java.lang.constant.Constable;
 import javax.swing.*;
-import javax.swing.border.TitledBorder;
 import javax.swing.text.*;
 
 public class PanelMenuInicial extends JPanel {
     //Panel titulo
+    JPanel panelTitulo;
     private JLabel lbTitulo;
-    //Panel info
-    private JLabel lbIntegrantes;
-    private JLabel lbNombreIntegrante1;
-    private JLabel lbNombreIntegrante2;
-    private JLabel lbNombreProfesor;
-    private JLabel lbNombreUniversidad;
-    private JLabel lbGrupo;
+
+    //Panel descripcion
+    JPanel panelDescripcion;
+
     //Panel botones
-    private JButton btnContinuar;
+    JPanel panelBoton;
+    private JButton btnExplicacionMetodos;
+    private JButton btnUnidad2;
+    private JButton btnUnidad3;
+    private JButton btnUnidad4;
+    private JButton btnUnidad5;
     private JButton btnSalir;
 
     public PanelMenuInicial(){
         setLayout(new BorderLayout());
-        TitledBorder border = BorderFactory.createTitledBorder("");
-        border.setTitleColor(Color.BLACK);
-        setBorder(border);
 
-        Font fuenteTitulo = new Font("Segoe UI", Font.BOLD, 42);
+        Font fuenteTitulo = new Font("Segoe UI", Font.BOLD, 50);
         Font fuenteSubtitulo = new Font("Segoe UI", Font.BOLD, 18);
-        Font fuenteCuerpo = new Font("Segoe UI", Font.PLAIN, 14);
-        Font fuenteInfo = new Font("Segoe UI", Font.BOLD, 14);
 
-        JPanel panelTitulo = new JPanel();
-        JPanel panelInfo = new JPanel();
-        JPanel panelDescripcion = new PanelScrollable(); // solo este se desplaza
-        JPanel panelBoton = new JPanel();
+        panelTitulo = new JPanel();
+        panelDescripcion = new JPanel();
+        panelBoton = new JPanel();
 
-        JPanel panelNorte = new JPanel(new BorderLayout());
-        panelNorte.add(panelTitulo, BorderLayout.NORTH);
-        panelNorte.add(panelInfo, BorderLayout.CENTER);
+        JPanel panelPrincipal = new JPanel();
+        panelPrincipal.setLayout(new BoxLayout(panelPrincipal, BoxLayout.Y_AXIS));
 
-        // Scroll solo para la descripción
-        JScrollPane scrollDesc = new JScrollPane(panelDescripcion);
-        scrollDesc.setBorder(null);
-        scrollDesc.getVerticalScrollBar().setUnitIncrement(16);
-        scrollDesc.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollDesc.getViewport().setBackground(Color.WHITE);
+        panelPrincipal.add(panelTitulo);
+        panelPrincipal.add(panelDescripcion);
+        panelPrincipal.add(panelBoton);
 
-        add(panelNorte, BorderLayout.NORTH);
-        add(scrollDesc, BorderLayout.CENTER);
-        add(panelBoton, BorderLayout.SOUTH);
+        //Misma alineacion horizontal para los 4 paneles; si no, BoxLayout desplaza alguno
+        for (JPanel p : new JPanel[]{panelTitulo, panelDescripcion,panelBoton}) {
+            p.setAlignmentX(Component.LEFT_ALIGNMENT);
+        }
+
+        add(panelPrincipal);
 
         //*PANEL TITULO*//
-        lbTitulo = new JLabel("METODOS NUMERICOS I");
+        lbTitulo = new JLabel("ITERATIO");
         lbTitulo.setFont(fuenteTitulo);
         lbTitulo.setForeground(Color.WHITE);
-        panelTitulo.setBackground(new Color(0,82,158));
-        panelTitulo.setLayout(new BorderLayout());
-        panelTitulo.add(lbTitulo, BorderLayout.CENTER);
         lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         lbTitulo.setVerticalAlignment(SwingConstants.CENTER);
+        panelTitulo.setBackground(new Color(29, 70, 115));
+        panelTitulo.setLayout(new BorderLayout());
+        panelTitulo.add(lbTitulo, BorderLayout.CENTER);
 
-        //*PANEL INFO*//
-        lbIntegrantes = new JLabel("Integrantes: ");
-        lbIntegrantes.setFont(fuenteSubtitulo);
-        lbNombreIntegrante1 = new JLabel("Davila Tejero Mauricio Eloy");
-        lbNombreIntegrante2 = new JLabel("De la Cruz Barcenas Abraham");
-        lbNombreProfesor = new JLabel("Profesor: Curiel García Carlos Pedro");
-        lbNombreUniversidad = new JLabel("Universidad Nacional Autonoma de México");
-        lbGrupo = new JLabel("Grupo: 1355");
-
-        panelInfo.setLayout(new BoxLayout(panelInfo, BoxLayout.Y_AXIS));
-        panelInfo.setBackground(new Color(233,235,240));
-        panelInfo.setBorder(BorderFactory.createEmptyBorder(0, 30, 0, 0));
-
-        JLabel[] etiquetas = {lbNombreUniversidad, lbNombreProfesor, lbGrupo,
-                lbIntegrantes, lbNombreIntegrante1, lbNombreIntegrante2};
-
-        panelInfo.add(Box.createVerticalStrut(15));
-        for (JLabel lb : etiquetas) {
-            lb.setAlignmentX(Component.LEFT_ALIGNMENT);
-            lb.setFont(fuenteInfo);
-            lb.setForeground(new Color(0x000000));
-            panelInfo.add(lb);
-            panelInfo.add(Box.createVerticalStrut(12));
-        }
 
         /*PANEL DESCRIPCION*/
         panelDescripcion.setLayout(new BorderLayout());
-        panelDescripcion.setBackground(new Color(233,235,240));
-        panelDescripcion.setBorder(BorderFactory.createEmptyBorder(5, 40, 15, 40));
+        panelDescripcion.setBackground(new Color(120, 167, 218));
+        panelDescripcion.setBorder(BorderFactory.createEmptyBorder(15, 40, 15, 40));
 
-        JTextArea tituloDesc = new JTextArea("Introducción a los métodos numéricos");
-        tituloDesc.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
-        tituloDesc.setFocusable(false);
-        tituloDesc.setLineWrap(true);
-        tituloDesc.setWrapStyleWord(true);
-        tituloDesc.setEditable(false);
-        tituloDesc.setOpaque(false);
-        tituloDesc.setFont(fuenteSubtitulo);
+        JLabel lbSubtitulo = new JLabel("Calculadora de metodos numericos");
+        lbSubtitulo.setForeground(Color.WHITE);
+        lbSubtitulo.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+        lbSubtitulo.setFont(fuenteSubtitulo);
+        lbSubtitulo.setVerticalAlignment(SwingConstants.CENTER);
+        lbSubtitulo.setHorizontalAlignment(SwingConstants.CENTER);
 
-        String textoCuerpo = "Los métodos numéricos son técnicas matemáticas que permiten encontrar " +
-                "soluciones aproximadas a problemas que, por su complejidad, no pueden resolverse fácilmente " +
-                "mediante métodos algebraicos tradicionales. Se utilizan para realizar cálculos, " +
-                "analizar fenómenos y resolver problemas matemáticos mediante procedimientos " +
-                "numéricos y algoritmos computacionales. Su aplicación consiste en " +
-                "introducir los datos de un problema en un algoritmo que realiza " +
-                "una serie de operaciones hasta obtener una solución aproximada con " +
-                "un margen de error determinado. Son ampliamente utilizados en áreas como la " +
-                "ingeniería, física, economía, informática y matemáticas para resolver problemas " +
-                "como sistemas de ecuaciones, cálculo de raíces, integración, derivación y análisis de funciones.\n" +
-                "En este proyecto resolveremos los siguientes métodos: \n" +
-                "1.Bisección.\n2.Newton.\n3.Secante.\n4.Gauss.\n5.Gauss-Seidel.\n6.Jacobi.\n7.Doolitle.\n8.Crout.\n9.Potencia." +
-                "\n10.Potencia inversa.";
-
-        JTextPane cuerpoDesc = new JTextPane();
-        cuerpoDesc.setText(textoCuerpo);
-        cuerpoDesc.setFont(fuenteCuerpo);
-        cuerpoDesc.setEditable(false);
-        cuerpoDesc.setFocusable(false);
-        cuerpoDesc.setOpaque(false);
-
-        StyledDocument doc = cuerpoDesc.getStyledDocument();
-        SimpleAttributeSet estilo = new SimpleAttributeSet();
-        StyleConstants.setLineSpacing(estilo, 0.6f);
-        doc.setParagraphAttributes(0, doc.getLength(), estilo, false);
-
-        panelDescripcion.add(tituloDesc, BorderLayout.NORTH);
-        panelDescripcion.add(cuerpoDesc, BorderLayout.CENTER);
+        panelDescripcion.add(lbSubtitulo, BorderLayout.CENTER);
 
         /*PANEL BOTON*/
+        btnExplicacionMetodos = new JButton("¿Que son los metodos numericos?");
+        btnUnidad2 = new JButton("Solucion numerica de ecuaciones de una variable");
+        btnUnidad3 = new JButton("Sistemas de ecuaciones lineales");
+        btnUnidad4 = new JButton("Factorizacion LU");
+        btnUnidad5 = new JButton("Valores y vectores propios");
         btnSalir = new JButton("SALIR");
-        panelBoton.add(btnSalir);
-        btnContinuar = new JButton("CONTINUAR");
-        panelBoton.add(btnContinuar);
-        panelBoton.setBackground(new Color(233,235,240));
-        panelBoton.setBorder(BorderFactory.createEmptyBorder(15, 30, 15, 30));
 
-        panelTitulo.setPreferredSize(new Dimension(800, 90));
-        panelBoton.setPreferredSize(new Dimension(800, 70));
+        JPanel panelContenedor = new JPanel();
+        JPanel fila;
+        JButton[] botones = {btnUnidad2,btnUnidad3,btnUnidad4,btnUnidad5,btnExplicacionMetodos,btnSalir};
+        panelContenedor.setLayout(new GridLayout(6,1,10,0));
+
+        for(int i = 0; i < 6; i++){
+            fila = new JPanel();
+            fila.setLayout(new FlowLayout(FlowLayout.CENTER,10,0));
+            fila.setBackground(new Color(233, 235, 240));
+
+            botones[i].setPreferredSize(new Dimension(500,50));
+            botones[i].setFont(new Font("Segoe UI",Font.PLAIN,15));
+
+            fila.add(botones[i]);
+            panelContenedor.add(fila);
+        }
+        btnSalir.setPreferredSize(new Dimension(250,50));
+        btnSalir.setBackground(Color.RED);
+        btnSalir.setForeground(Color.RED);
+
+
+        panelContenedor.setLayout(new GridLayout(6,1,10,0));
+
+        panelBoton.setBackground(new Color(233, 235, 240));
+        panelBoton.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
+        panelBoton.setLayout(new BorderLayout());
+
+        panelBoton.add(panelContenedor,BorderLayout.CENTER);
+
+        //Definir tamaño de los paneles
+        panelTitulo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 130));
+        panelDescripcion.setMaximumSize(new Dimension(Integer.MAX_VALUE,50));
+        panelBoton.setMaximumSize(new Dimension(Integer.MAX_VALUE,519));
+
+        panelContenedor.setMaximumSize(new Dimension(450,519));
     }
 
-    // Panel que se ajusta al ancho del scroll y solo crece en vertical
-    private static class PanelScrollable extends JPanel implements Scrollable {
-        public Dimension getPreferredScrollableViewportSize() { return getPreferredSize(); }
-        public int getScrollableUnitIncrement(Rectangle r, int o, int d) { return 16; }
-        public int getScrollableBlockIncrement(Rectangle r, int o, int d) { return r.height - 20; }
-        public boolean getScrollableTracksViewportWidth() { return true; }
-        public boolean getScrollableTracksViewportHeight() { return false; }
-    }
-
-    public JButton getBtnContinuar() {
-        return btnContinuar;
-    }
     public JButton getBtnSalir(){return btnSalir;}
+    public JButton getBtnUnidad2(){return btnUnidad2;}
+    public JButton getBtnUnidad3(){return btnUnidad3;}
+    public JButton getBtnUnidad4(){return btnUnidad4;}
+    public JButton getBtnUnidad5(){return btnUnidad5;}
+    public JButton getBtnExplicacionMetodos(){return btnExplicacionMetodos;}
+
 }
