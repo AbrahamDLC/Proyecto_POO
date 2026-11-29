@@ -247,6 +247,8 @@ public class PanelGauss extends JPanel {
         for(int i = 0; i < n; i++){
             txtVectorSolucion[i] = new JTextField(5);
             txtVectorSolucion[i].setPreferredSize(new Dimension(60, 25));
+            txtVectorSolucion[i].setEditable(false);
+            txtVectorSolucion[i].setFocusable(false);
             panelResultado.add(new JLabel(Matriz.INCOGNITAS[i]+" = "));
             panelResultado.add(txtVectorSolucion[i]);
         }

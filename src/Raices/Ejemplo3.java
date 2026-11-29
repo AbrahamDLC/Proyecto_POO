@@ -6,14 +6,6 @@ public class Ejemplo3 extends Funcion {
     private String derivada = "f'(x)=3-e^x";
 
     @Override
-    public String getFuncionStr() {
-        return funcion1;
-    }
-    @Override
-    public String getDerivadaStr(){
-        return derivada;
-    }
-    @Override
     public double calcularValorFuncion(double a) {
         return 3* a - Math.exp(a);
     }
@@ -25,9 +17,5 @@ public class Ejemplo3 extends Funcion {
     public static String toStringFunc(){
         return "f(x) = 3x - e<sup>x</sup>";
     }
-    public static String toStringDer(){
-        return "f′(x) = 3 - e<sup>-x</sup>";
-    }
-
 }
 

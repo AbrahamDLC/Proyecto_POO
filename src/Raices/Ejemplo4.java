@@ -6,14 +6,6 @@ public class Ejemplo4 extends Funcion {
     private String derivada2 = "f'(x) = 3x² - e^(x²) - 2x²·e^(x²)";
 
     @Override
-    public String getFuncionStr(){
-        return  funcion2;
-    }
-    @Override
-    public String getDerivadaStr(){
-        return derivada2;
-    }
-    @Override
     public double calcularValorFuncion(double a){
         return Math.pow(a,3)-a*Math.exp(Math.pow(a,2))+3;
     }

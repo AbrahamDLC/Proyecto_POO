@@ -5,14 +5,6 @@ public class Ejemplo1 extends Funcion {
     private String derivadaStr = "f´(x) = 2x-(e^x)-3";
 
     @Override
-    public String getFuncionStr() {
-        return funcionStr;
-    }
-    @Override
-    public String getDerivadaStr() {
-        return derivadaStr;
-    }
-    @Override
     public double calcularValorFuncion(double a){
         return Math.pow(a,2) - Math.exp(a) - (3 * a) + 2;
     }
@@ -21,12 +13,7 @@ public class Ejemplo1 extends Funcion {
         return (2 * a) - Math.exp(a) - 3;
     }
 
-
     public static String toStringFunc(){
         return "f(x) = x<sup>2</sup> - e<sup>x</sup> - 3x + 2";
-    }
-    //Asi estaba antes
-    public static String toStringDer(){
-        return "f(x) = 2x - e<sup>x</sup> - 3";
     }
 }
