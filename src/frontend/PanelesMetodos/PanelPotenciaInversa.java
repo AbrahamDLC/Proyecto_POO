@@ -92,7 +92,7 @@ public class PanelPotenciaInversa extends JPanel{
     //Panel opciones
     JPanel panelOpciones;
     private JButton btnLimpiar;
-    private JButton btnCaclular;
+    private JButton btnCalcular;
     private JButton btnSalir;
 
     public PanelPotenciaInversa(){
@@ -131,7 +131,7 @@ public class PanelPotenciaInversa extends JPanel{
         lbTitulo.setForeground(Color.WHITE);//Color de la letra
         lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         lbTitulo.setVerticalAlignment(SwingConstants.CENTER);
-        panelTitulo.setBackground(new Color(0, 82, 158));
+        panelTitulo.setBackground(new Color(29, 70, 115));
         panelTitulo.setLayout(new BorderLayout());
         panelTitulo.add(lbTitulo, BorderLayout.CENTER);
 
@@ -228,13 +228,16 @@ public class PanelPotenciaInversa extends JPanel{
         btnSalir = new JButton("REGRESAR");
         btnLimpiar = new JButton("LIMPIAR");
         btnLimpiar.addActionListener(e -> btnLimpiar());
-        btnCaclular = new JButton("CALCULAR");
-        btnCaclular.addActionListener(e -> btnCalcular());
+        btnCalcular = new JButton("CALCULAR");
+        btnCalcular.addActionListener(e -> btnCalcular());
+
+        btnSalir.setForeground(Color.RED);
+        btnCalcular.setForeground(new Color(16, 96, 6));
 
 
         panelOpciones.add(btnSalir);
         panelOpciones.add(btnLimpiar);
-        panelOpciones.add(btnCaclular);
+        panelOpciones.add(btnCalcular);
 
         //Definir el tamanio de todos los paneles
         panelTitulo.setPreferredSize(new Dimension(800, 90));

@@ -10,9 +10,18 @@ public class GaussSeidel {
     private double[] solucionFinal;
     private int iteracionesUsadas;
 
-    public boolean estrictaDominante(Matriz m) {
-        double[][] matriz = m.getMatriz();
-        int n = m.getN();
+    public String[] gaussSeidel(double[][] matrizInput) {
+        funcionGaussSeidel(matrizInput);
+
+        String[] vectorSolucionStr = new String[solucionFinal.length];
+        for (int i = 0; i < solucionFinal.length; i++) {
+            vectorSolucionStr[i] = String.format("%.4f", solucionFinal[i]);
+        }
+        return vectorSolucionStr;
+    }
+
+    public boolean estrictaDominante(double[][] matriz) {
+        int n = matriz.length;
         for (int i = 0; i < n; i++) {
             double suma = 0;
             for (int j = 0; j < n; j++) {
@@ -23,12 +32,11 @@ public class GaussSeidel {
         return true;
     }
 
-    public ArrayList<double[]> funcionGaussSeidel(Matriz m) {
-        if (!estrictaDominante(m))
+    public ArrayList<double[]> funcionGaussSeidel(double[][] A) {
+        if (!estrictaDominante(A))
             throw new IllegalArgumentException("La matriz no es estrictamente dominante");
 
-        double[][] A = m.getMatriz();
-        int n = m.getN();
+        int n = A.length;
 
         double[] x = new double[n];
 
@@ -75,6 +83,14 @@ public class GaussSeidel {
         this.solucionFinal = x.clone();
         this.iteracionesUsadas = iter;
         return tabla;
+    }
+
+    public boolean estrictaDominante(Matriz m) {
+        return estrictaDominante(m.getMatriz());
+    }
+
+    public ArrayList<double[]> funcionGaussSeidel(Matriz m) {
+        return funcionGaussSeidel(m.getMatriz());
     }
 
     public double[] getSolucionFinal() { return solucionFinal; }

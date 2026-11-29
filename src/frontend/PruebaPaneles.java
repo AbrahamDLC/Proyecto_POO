@@ -1,5 +1,7 @@
 package frontend;
 
+import frontend.MenuInicial.PanelDescripciones;
+import frontend.MenuInicial.PanelExplicacion;
 import frontend.PanelesMetodos.*;
 
 import javax.swing.*;
@@ -7,7 +9,7 @@ import java.awt.BorderLayout;
 
 public class PruebaPaneles extends  JFrame{
 
-    PanelPotenciaInversa panel = new PanelPotenciaInversa();
+    PanelExplicacion panel = new PanelExplicacion();
 
     public PruebaPaneles(){
         setTitle("Metodos Numericos I");

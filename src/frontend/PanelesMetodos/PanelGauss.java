@@ -23,62 +23,16 @@ public class PanelGauss extends JPanel {
     private int n = 5;
     //Panel captura sistema
     private JPanel panelSistema;
-    private JTextField txtA11 = new JTextField(5);
-    private JTextField txtA12 = new JTextField(5);
-    private JTextField txtA13 = new JTextField(5);
-    private JTextField txtA14 = new JTextField(5);
-    private JTextField txtA15 = new JTextField(5);
-    private JTextField txtA16 = new JTextField(5);
-
-    private JTextField txtA21 = new JTextField(5);
-    private JTextField txtA22 = new JTextField(5);
-    private JTextField txtA23 = new JTextField(5);
-    private JTextField txtA24 = new JTextField(5);
-    private JTextField txtA25 = new JTextField(5);
-    private JTextField txtA26 = new JTextField(5);
-
-    private JTextField txtA31 = new JTextField(5);
-    private JTextField txtA32 = new JTextField(5);
-    private JTextField txtA33 = new JTextField(5);
-    private JTextField txtA34 = new JTextField(5);
-    private JTextField txtA35 = new JTextField(5);
-    private JTextField txtA36 = new JTextField(5);
-
-    private JTextField txtA41 = new JTextField(5);
-    private JTextField txtA42 = new JTextField(5);
-    private JTextField txtA43 = new JTextField(5);
-    private JTextField txtA44 = new JTextField(5);
-    private JTextField txtA45 = new JTextField(5);
-    private JTextField txtA46 = new JTextField(5);
-
-    private JTextField txtA51 = new JTextField(5);
-    private JTextField txtA52 = new JTextField(5);
-    private JTextField txtA53 = new JTextField(5);
-    private JTextField txtA54 = new JTextField(5);
-    private JTextField txtA55 = new JTextField(5);
-    private JTextField txtA56 = new JTextField(5);
-
-    private JTextField[][] txtSistemaCompleto = {
-            {txtA11, txtA12, txtA13, txtA14, txtA15, txtA16},
-            {txtA21, txtA22, txtA23, txtA24, txtA25, txtA26},
-            {txtA31, txtA32, txtA33, txtA34, txtA35, txtA36},
-            {txtA41, txtA42, txtA43, txtA44, txtA45, txtA46},
-            {txtA51, txtA52, txtA53, txtA54, txtA55, txtA56}};
-
-    private JTextField txtSolX = new JTextField();
-    private JTextField txtSolY = new JTextField();
-    private JTextField txtSolZ = new JTextField();
-    private JTextField txtSolW = new JTextField();
-    private JTextField txtSolG = new JTextField();
+    private JTextField[][] txtSistemaCompleto;
 
     //Panel Solucion
     JPanel panelResultado = new JPanel();
     private JLabel lbResultado = new JLabel("Solución: ");
-    private JTextField[] txtVectorSolucion = {txtSolX, txtSolY, txtSolZ, txtSolW, txtSolG};
+    private JTextField[] txtVectorSolucion;
 
     //Panel opciones
     private JButton btnLimpiar;
-    private JButton btnCaclular;
+    private JButton btnCalcular;
     private JButton btnSalir;
 
     public PanelGauss() {
@@ -115,7 +69,7 @@ public class PanelGauss extends JPanel {
         lbTitulo.setForeground(Color.WHITE);//Color de la letra
         lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         lbTitulo.setVerticalAlignment(SwingConstants.CENTER);
-        panelTitulo.setBackground(new Color(0, 82, 158));
+        panelTitulo.setBackground(new Color(29, 70, 115));
         panelTitulo.setLayout(new BorderLayout());
         panelTitulo.add(lbTitulo, BorderLayout.CENTER);
 
@@ -183,13 +137,16 @@ public class PanelGauss extends JPanel {
 
         btnLimpiar = new JButton("LIMPIAR");
         btnLimpiar.addActionListener(e -> btnLimpiar());
-        btnCaclular = new JButton("CALCULAR");
-        btnCaclular.addActionListener(e -> btnCalcular());
+        btnCalcular = new JButton("CALCULAR");
+        btnCalcular.addActionListener(e -> btnCalcular());
         btnSalir = new JButton("REGRESAR");
+
+        btnSalir.setForeground(Color.RED);
+        btnCalcular.setForeground(new Color(16, 96, 6));
 
         panelOpciones.add(btnSalir);
         panelOpciones.add(btnLimpiar);
-        panelOpciones.add(btnCaclular);
+        panelOpciones.add(btnCalcular);
 
         //Definir el tamanio de todos los paneles
         panelTitulo.setPreferredSize(new Dimension(800, 90));
@@ -221,6 +178,7 @@ public class PanelGauss extends JPanel {
         txtTamanioSistema.setText(String.valueOf(n));
         actualizarPanelSistema(n);
         actualizarPanelResultado(n);
+        btnLimpiar();
     }
     private void btntAnteriorN() {
         if (n > 2) {
@@ -229,13 +187,14 @@ public class PanelGauss extends JPanel {
         txtTamanioSistema.setText(String.valueOf(n));
         actualizarPanelSistema(n);
         actualizarPanelResultado(n);
+        btnLimpiar();
     }
     private void btnLimpiar() {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 txtSistemaCompleto[i][j].setText("");
             }
-            txtSistemaCompleto[i][5].setText("");
+            txtSistemaCompleto[i][n].setText("");
             txtVectorSolucion[i].setText("");
         }
     }
@@ -260,18 +219,21 @@ public class PanelGauss extends JPanel {
     private void actualizarPanelSistema(int n) {
         panelSistema.removeAll();
         panelSistema.setLayout(new GridLayout(n, 1, 0, 10));
+        txtSistemaCompleto = new JTextField[n][n+1];
 
         for (int i = 0; i < n; i++) {
             JPanel fila = new JPanel();
             fila.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 0));
             fila.setBackground(new Color(233, 235, 240));
             for (int j = 0; j < n; j++) {
+                txtSistemaCompleto[i][j] = new JTextField(5);
                 txtSistemaCompleto[i][j].setPreferredSize(new Dimension(15, 20));
                 fila.add(txtSistemaCompleto[i][j]);
                 String operador = (j == n - 1) ? " = " : " + ";
                 fila.add(new JLabel(String.valueOf(Matriz.INCOGNITAS[j]) + operador));
             }
-            fila.add(txtSistemaCompleto[i][5]);
+            txtSistemaCompleto[i][n] = new JTextField(5);
+            fila.add(txtSistemaCompleto[i][n]);
             panelSistema.add(fila);
         }
 
@@ -279,9 +241,11 @@ public class PanelGauss extends JPanel {
         panelSistema.repaint();
     }
     private void actualizarPanelResultado(int n){
+        txtVectorSolucion = new JTextField[n];
         panelResultado.removeAll();
         panelResultado.add(lbResultado);
         for(int i = 0; i < n; i++){
+            txtVectorSolucion[i] = new JTextField(5);
             txtVectorSolucion[i].setPreferredSize(new Dimension(60, 25));
             panelResultado.add(new JLabel(Matriz.INCOGNITAS[i]+" = "));
             panelResultado.add(txtVectorSolucion[i]);
@@ -302,7 +266,7 @@ public class PanelGauss extends JPanel {
                 }
             }
             try {
-                matriz[i][n] =  Double.parseDouble(txtSistemaCompleto[i][5].getText());
+                matriz[i][n] =  Double.parseDouble(txtSistemaCompleto[i][n].getText());
             }catch (Exception e){
                 JOptionPane.showMessageDialog(null,"Ingrese datos correctos");
                 btnLimpiar();

@@ -11,6 +11,7 @@ public class InterfazAplicacion extends JFrame {
 
     private static final String MENU = "MENU";
     private static final String DESCRIPCIONES = "DESCRIPCIONES";
+    private static final String EXPLICACION = "EXPLICACION";
     //String para los metodos
     private static final String BISECCION = "BISECCION";
     private static final String NEWTON = "NEWTON";
@@ -28,6 +29,7 @@ public class InterfazAplicacion extends JFrame {
     //Paneles iniciales
     private PanelMenuInicial panelMenuInicial = new PanelMenuInicial();
     private PanelDescripciones panelDescripciones = new PanelDescripciones();
+    private PanelExplicacion panelExplicacion = new PanelExplicacion();
     //Metodos
     private PanelBiseccion panelBiseccion = new PanelBiseccion();
     private PanelNewton panelNewton = new PanelNewton();
@@ -55,6 +57,7 @@ public class InterfazAplicacion extends JFrame {
         // Cada panel se agrega con un nombre para poder llamarlo después
         contenedor.add(panelMenuInicial, MENU);
         contenedor.add(panelDescripciones, DESCRIPCIONES);
+        contenedor.add(panelExplicacion,EXPLICACION);
         contenedor.add(panelBiseccion,BISECCION);
         contenedor.add(panelNewton,NEWTON);
         contenedor.add(panelSecante,SECANTE);
@@ -68,10 +71,18 @@ public class InterfazAplicacion extends JFrame {
 
         add(contenedor, BorderLayout.CENTER);
 
-        // Al presionar CONTINUAR, se muestra el panel de descripciones
-        panelMenuInicial.getBtnContinuar().addActionListener(e -> cardLayout.show(contenedor, DESCRIPCIONES));
+        // Al presionar CONTINUAR, se muestras el panel de descripcione
         panelDescripciones.getBtnRegresar().addActionListener(e -> cardLayout.show(contenedor,MENU));
+        panelExplicacion.getBtnRegresar().addActionListener(e -> cardLayout.show(contenedor,MENU));
+
+        //Seleccion unidad
+        panelMenuInicial.getBtnUnidad2().addActionListener(e -> cardLayout.show(contenedor,seleccionUnidad(2)));
+        panelMenuInicial.getBtnUnidad3().addActionListener(e -> cardLayout.show(contenedor,seleccionUnidad(3)));
+        panelMenuInicial.getBtnUnidad4().addActionListener(e -> cardLayout.show(contenedor,seleccionUnidad(4)));
+        panelMenuInicial.getBtnUnidad5().addActionListener(e -> cardLayout.show(contenedor,seleccionUnidad(5)));
+        panelMenuInicial.getBtnExplicacionMetodos().addActionListener(e -> cardLayout.show(contenedor,EXPLICACION));
         panelDescripciones.getBtnSeleccion().addActionListener( e -> cardLayout.show(contenedor,seleccionMetodo()));
+
         //Botones SALIR de los metodos
         panelBiseccion.getBtnSalir().addActionListener(e -> cardLayout.show(contenedor,DESCRIPCIONES));
         panelNewton.getBtnSalir().addActionListener(e -> cardLayout.show(contenedor,DESCRIPCIONES));
@@ -101,10 +112,10 @@ public class InterfazAplicacion extends JFrame {
                 metodoSeleccionado = SECANTE;
                 break;
             case 4:
-                metodoSeleccionado =GAUSS;
+                metodoSeleccionado = GAUSS;
                 break;
             case 5:
-                metodoSeleccionado= GAUSS_SEIDEL;
+                metodoSeleccionado = GAUSS_SEIDEL;
                 break;
             case 6:
                 metodoSeleccionado = JACOBI;
@@ -127,6 +138,27 @@ public class InterfazAplicacion extends JFrame {
         }
 
         return metodoSeleccionado;
+    }
+
+    public String seleccionUnidad(int unidad) {
+        switch (unidad) {
+            case 2:  // Ecuaciones de una variable: Bisección, Newton, Secante
+                panelDescripciones.setRango(0, 2);
+                break;
+            case 3:  // Sistemas lineales: Gauss, Gauss-Seidel, Jacobi
+                panelDescripciones.setRango(3, 5);
+                break;
+            case 4:  // Factorización LU: Doolittle, Crout
+                panelDescripciones.setRango(6, 7);
+                break;
+            case 5:  // Valores y vectores propios: Potencia, Potencia inversa
+                panelDescripciones.setRango(8, 9);
+                break;
+            default:
+                JOptionPane.showMessageDialog(null, "ERROR INTENTE DE NUEVO");
+                return MENU;   // si algo falla, no cambies de pantalla
+        }
+        return DESCRIPCIONES;
     }
 
     public void salirPrograma(){

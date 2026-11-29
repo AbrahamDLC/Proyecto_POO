@@ -1,278 +1,286 @@
 package frontend.PanelesMetodos;
 
-import Matrices.*;
-
+import Matrices.Jacobi;
+import Matrices.Matriz;
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.util.ArrayList;
 
 public class PanelJacobi extends JPanel {
+    //Instanceamos el metodo a usar
+    private Jacobi jacobi = new Jacobi();
 
-    //======================================================
-    // Etiquetas
+    //Panel titulo
     private JLabel lbTitulo;
-    private JLabel lbEjemplos;
+    //PanelDescripcion
     private JLabel lbDescripcion;
-    private JLabel lbSolucion;
-    //==========================================================
-    private JComboBox<String> cbEjemplos;
-    //==========================================================
-    JTextArea txtSolucion;
+    //Panel Caputra de datos
+    private JLabel lbTamanioSistema;
+    private JTextField txtTamanioSistema;
+    private JButton btnSiguienteN;
+    private JButton btnAnteriorN;
+    private int n = 5;
+    //Panel captura sistema
+    private JPanel panelSistema;
+    private JTextField[][] txtSistemaCompleto;
 
-    //========================================================
-    // BOTONES
-    private JButton btnseleccionarEj;
+    //Panel Solucion
+    JPanel panelResultado = new JPanel();
+    private JLabel lbResultado = new JLabel("Solución: ");
+    private JTextField[] txtVectorSolucion;
+
+    //Panel opciones
+    private JButton btnLimpiar;
     private JButton btnCalcular;
     private JButton btnSalir;
-    private JButton btnBorrar;
-    //====================================================
-    //TABLA
-    private JTable tablaJacobi;
-    private DefaultTableModel modelo;
-    //======================================================
-    private Jacobi jac = new Jacobi();
-    private Matriz matrizActual;
 
-    public PanelJacobi(){
+    public PanelJacobi() {
         setLayout(new BorderLayout());
         TitledBorder border = BorderFactory.createTitledBorder("");
         border.setTitleColor(Color.BLACK);
         setBorder(border);
 
         JPanel panelTitulo = new JPanel();
-        JPanel panelEjemplos = new JPanel();
         JPanel panelDescripcion = new JPanel();
-        JPanel panelTabla = new JPanel();
-        JPanel panelPiePag = new JPanel();
+        JPanel panelCapturaSistema = new JPanel();
+        JPanel panelCapturaN = new JPanel();
+        JPanel panelOpciones = new JPanel();
 
         JPanel panelPrincipal = new JPanel();
         panelPrincipal.setLayout(new BoxLayout(panelPrincipal, BoxLayout.Y_AXIS));
+
         panelPrincipal.add(panelTitulo);
-        panelPrincipal.add(panelEjemplos);
         panelPrincipal.add(panelDescripcion);
-        panelPrincipal.add(panelTabla);
-        panelPrincipal.add(panelPiePag);
+        panelPrincipal.add(panelCapturaSistema);
+        panelPrincipal.add(panelCapturaN);
+        panelPrincipal.add(panelResultado);
+        panelPrincipal.add(panelOpciones);
+
         add(panelPrincipal);
 
-        for (JPanel p : new JPanel[]{panelTitulo, panelEjemplos, panelDescripcion, panelTabla, panelPiePag}) {
+        //Misma alineacion horizontal para los paneles; si no, BoxLayout desplaza alguno
+        for (JPanel p : new JPanel[]{panelTitulo, panelDescripcion, panelCapturaSistema, panelCapturaN, panelResultado, panelOpciones}) {
             p.setAlignmentX(Component.LEFT_ALIGNMENT);
         }
-
-        //===================================================
-        //TITULO
+        //*PANEL TITULO*//
         lbTitulo = new JLabel("MÉTODO DE JACOBI");
-        lbTitulo.setFont(new Font("Arial", Font.BOLD, 40));
-        lbTitulo.setForeground(Color.WHITE);
+        lbTitulo.setFont(new Font("Arial", Font.BOLD, 40));//Tipo de letra
+        lbTitulo.setForeground(Color.WHITE);//Color de la letra
         lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         lbTitulo.setVerticalAlignment(SwingConstants.CENTER);
-        panelTitulo.setBackground(new Color(0, 82, 158));
+        panelTitulo.setBackground(new Color(29, 70, 115));
         panelTitulo.setLayout(new BorderLayout());
         panelTitulo.add(lbTitulo, BorderLayout.CENTER);
 
-        //==================================================
-        //EJEMPLOS
-        panelEjemplos.setLayout(new BorderLayout());
-        panelEjemplos.setBackground(new Color(233, 235, 240));
-        panelEjemplos.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
-
-        String[] sistemas = {"Sistema de ecuaciones de 2 incógnitas", "Sistema de ecuaciones de 3 incógnitas", "Sistema de ecuaciones de 4 incógnitas", "Sistema de ecuaciones de 5 incógnitas"
-        };
-
-        cbEjemplos = new JComboBox<>();
-        cbEjemplos.addItem("Seleccione un ejemplo");
-        for (String s : sistemas) cbEjemplos.addItem("<html>" + s + "</html>");
-
-        lbEjemplos = new JLabel("Ejemplos: ");
-        btnseleccionarEj = new JButton("SELECCIONAR");
-        btnseleccionarEj.addActionListener(e -> btnSeleccionarEj(sistemas));
-
-        panelEjemplos.add(lbEjemplos, BorderLayout.WEST);
-        panelEjemplos.add(cbEjemplos, BorderLayout.CENTER);
-        panelEjemplos.add(btnseleccionarEj, BorderLayout.EAST);
-
-        //===================================================
-        //DESCRIPCIÓN
+        //*PANEL DESCRIPCION*//
         panelDescripcion.setLayout(new BorderLayout());
         panelDescripcion.setBackground(new Color(233, 235, 240));
         panelDescripcion.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+        lbDescripcion = new JLabel("Ingrese el sistema de ecuaciones (debe ser estrictamente dominante): ");
+        lbDescripcion.setFont(new Font("Arial", Font.BOLD, 13));
+        panelDescripcion.add(lbDescripcion, BorderLayout.WEST);
 
-        lbDescripcion = new JLabel("");
-        lbDescripcion.setFont(new Font("Arial", Font.PLAIN, 13));
-        panelDescripcion.add(lbDescripcion, BorderLayout.CENTER);
+        //*PANEL CAPTURA DE DATOS*//
+        //Panel para los botones
+        JPanel panelBotonesN = new JPanel();
+        panelBotonesN.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 10));
+        panelBotonesN.setBackground(new Color(233, 235, 240));
+        btnSiguienteN = new JButton(">");
+        btnSiguienteN.setMaximumSize(new Dimension(5, 20));
+        btnAnteriorN = new JButton("<");
+        btnAnteriorN.setMaximumSize(new Dimension(5, 20));
+        btnSiguienteN.addActionListener(e -> btnSiguienteN());
+        btnAnteriorN.addActionListener(e -> btntAnteriorN());
+        //Panel mostrarN
+        JPanel panelMostrarN = new JPanel();
+        panelMostrarN.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 10));
+        panelMostrarN.setBackground(new Color(233, 235, 240));
+        lbTamanioSistema = new JLabel("Tamaño del sistema de ecuaciones (nxn):");
+        txtTamanioSistema = new JTextField(1);
+        txtTamanioSistema.setText("" + n);
+        txtTamanioSistema.setEditable(false);
+        txtTamanioSistema.setFocusable(false); // quita el cursor parpadeante
+        txtTamanioSistema.setMaximumSize(new Dimension(10, 10));
+        panelMostrarN.add(lbTamanioSistema);
+        panelMostrarN.add(txtTamanioSistema);
+        panelMostrarN.add(btnAnteriorN);
+        panelMostrarN.add(btnSiguienteN);
 
+        panelCapturaN.setLayout(new GridLayout(2, 1, 15, 0));
+        panelCapturaN.setBackground(new Color(233, 235, 240));
+        panelCapturaN.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+        panelCapturaN.add(panelMostrarN);
+
+        //**PANEL CAPTURA SISTEMA*//
+        panelCapturaSistema.setLayout(new BorderLayout());
+        panelCapturaSistema.setBackground(new Color(233, 235, 240));
+        panelCapturaSistema.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+        //Panel sistema
+        panelSistema = new JPanel();
+        actualizarPanelSistema(n);
+        panelSistema.setBackground(new Color(233, 235, 240));
+
+        panelCapturaSistema.add(panelSistema, BorderLayout.CENTER);
+
+        //*PANEL RESULTADO*//
+        actualizarPanelResultado(n);
+        panelResultado.setBackground(new Color(233, 235, 240));
+        panelResultado.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        panelResultado.setBorder(BorderFactory.createEmptyBorder(10, 30, 20, 30));
+
+
+        //*PANEL OPCIONES*//
+        panelOpciones.setBackground(new Color(233, 235, 240));
+        panelOpciones.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        panelOpciones.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+
+        btnLimpiar = new JButton("LIMPIAR");
+        btnLimpiar.addActionListener(e -> btnLimpiar());
         btnCalcular = new JButton("CALCULAR");
         btnCalcular.addActionListener(e -> btnCalcular());
-        panelDescripcion.add(btnCalcular, BorderLayout.EAST);
+        btnSalir = new JButton("REGRESAR");
 
-        //===================================================
-        //TABLA
-        panelTabla.setLayout(new BorderLayout());
-        panelTabla.setBackground(new Color(233, 235, 240));
-        panelTabla.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+        btnSalir.setForeground(Color.RED);
+        btnCalcular.setForeground(new Color(16, 96, 6));
 
-        String[] columnas = {"N", "x", "y", "z", "w", "g"};
-        modelo = new DefaultTableModel(columnas, 0);
-        tablaJacobi = new JTable(modelo);
-        JScrollPane scroll = new JScrollPane(tablaJacobi);
-        panelTabla.add(scroll, BorderLayout.CENTER);
+        panelOpciones.add(btnSalir);
+        panelOpciones.add(btnLimpiar);
+        panelOpciones.add(btnCalcular);
 
-        //===================================================
-        //PANEL INFERIOR
-        panelPiePag.setLayout(new BorderLayout());
-        JPanel soluciones = new JPanel();
-        JPanel salidas    = new JPanel();
-        panelPiePag.add(soluciones, BorderLayout.NORTH);
-        panelPiePag.add(salidas, BorderLayout.CENTER);
-
-        soluciones.setLayout(new BorderLayout());
-        soluciones.setBackground(new Color(233, 235, 240));
-        soluciones.setBorder(BorderFactory.createEmptyBorder(2, 30, 2, 30));
-
-        btnBorrar = new JButton("BORRAR");
-        btnBorrar.addActionListener(e -> btnBorrarAction());
-        btnSalir  = new JButton("REGRESAR");
-
-        soluciones.add(btnSalir, BorderLayout.WEST);
-        soluciones.add(btnBorrar, BorderLayout.EAST);
-
-        salidas.setLayout(new BoxLayout(salidas, BoxLayout.X_AXIS));
-        salidas.setBackground(new Color(233, 235, 240));
-        salidas.setBorder(BorderFactory.createEmptyBorder(20, 50, 20, 50));
-
-        lbSolucion = new JLabel("Convergencia: ");
-        txtSolucion = new JTextArea("");
-        txtSolucion.setFocusable(false);
-        txtSolucion.setLineWrap(true);
-        txtSolucion.setWrapStyleWord(true);
-        txtSolucion.setEditable(false);
-        txtSolucion.setFont(new Font("Arial", Font.PLAIN, 13));
-
-        salidas.add(lbSolucion);
-        salidas.add(txtSolucion);
-        //Scroll en la solución
-        JScrollPane scrollSolucion = new JScrollPane(txtSolucion);
-        scrollSolucion.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-        scrollSolucion.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-        scrollSolucion.setBorder(null);
-        scrollSolucion.setPreferredSize(new Dimension(500, 60));
-        scrollSolucion.setMaximumSize(new Dimension(Integer.MAX_VALUE, 60));
-        salidas.add(scrollSolucion);
-
-
-        //===================================================
-        //TAMAÑOS
+        //Definir el tamanio de todos los paneles
         panelTitulo.setPreferredSize(new Dimension(800, 90));
         panelTitulo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 90));
 
-        panelEjemplos.setPreferredSize(new Dimension(800, 70));
-        panelEjemplos.setMaximumSize(new Dimension(Integer.MAX_VALUE, 70));
+        panelDescripcion.setPreferredSize(new Dimension(800, 30));
+        panelDescripcion.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
 
-        panelDescripcion.setPreferredSize(new Dimension(800, 120));
-        panelDescripcion.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
+        panelCapturaSistema.setPreferredSize(new Dimension(800, 359));
+        panelCapturaSistema.setMaximumSize(new Dimension(Integer.MAX_VALUE, 359));
 
-        panelTabla.setPreferredSize(new Dimension(800, 359));
-        panelTabla.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+        panelCapturaN.setPreferredSize(new Dimension(800, 100));
+        panelCapturaN.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
 
-        panelPiePag.setPreferredSize(new Dimension(800, 160));
-        panelPiePag.setMaximumSize(new Dimension(Integer.MAX_VALUE, 160));
+        panelResultado.setPreferredSize(new Dimension(800, 50));
+        panelResultado.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
+
+        panelOpciones.setPreferredSize(new Dimension(800, 70));
+        panelOpciones.setMaximumSize(new Dimension(Integer.MAX_VALUE,70));
+
+
     }
 
-    private void btnBorrarAction() {
-        lbDescripcion.setText("");
-        cbEjemplos.setSelectedIndex(0);
-        modelo.setRowCount(0);
-        txtSolucion.setText("");
-        matrizActual = null;
+    //Metodos de los botones
+    private void btnSiguienteN() {
+        if (n < 5) {
+            n++;
+        }
+        txtTamanioSistema.setText(String.valueOf(n));
+        actualizarPanelSistema(n);
+        actualizarPanelResultado(n);
+        btnLimpiar();
     }
-
+    private void btntAnteriorN() {
+        if (n > 2) {
+            n--;
+        }
+        txtTamanioSistema.setText(String.valueOf(n));
+        actualizarPanelSistema(n);
+        actualizarPanelResultado(n);
+        btnLimpiar();
+    }
+    private void btnLimpiar() {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                txtSistemaCompleto[i][j].setText("");
+            }
+            txtSistemaCompleto[i][n].setText("");
+            txtVectorSolucion[i].setText("");
+        }
+    }
     private void btnCalcular() {
-        if (matrizActual == null) {
-            JOptionPane.showMessageDialog(null, "Primero seleccione un ejemplo.");
+        double[][] matriz = obtenerMatriz();
+        if(matriz ==  null){
             return;
         }
+
         try {
-            modelo.setRowCount(0);
+            String[] resultadoStr = jacobi.jacobi(matriz);
 
-            ArrayList<double[]> tabla = jac.funcionJacobi(matrizActual);
-            ArrayList<String[]> tablaFormat = formatoRetorno(tabla);
-
-            int nIncog = matrizActual.getN();
-            for (int i = 0; i < tablaFormat.size(); i++) {
-                String[] f = tablaFormat.get(i);
-                String[] fila = new String[nIncog+2];
-                fila[0] = String.valueOf(i + 1);
-                for (int j = 0; j < nIncog; j++)
-                    fila[j + 1] = f[j];
-                modelo.addRow(fila);
+            for(int i  = 0; i < n; i++){
+                txtVectorSolucion[i].setText(resultadoStr[i]);
             }
-
-            double[] sol = jac.getSolucionFinal();
-            StringBuilder sb = new StringBuilder();
-            sb.append("Convergió en ").append(jac.getIteracionesUsadas()).append(" iteraciones.\n");
-            for (int i = 0; i < sol.length; i++) {
-                sb.append(Matriz.INCOGNITAS[i]).append(" = ")
-                        .append(String.format("%.8f", sol[i])).append("\n");
-            }
-            txtSolucion.setText(sb.toString());
-
         } catch (IllegalArgumentException ex) {
+            //No es estrictamente dominante o no convergio
+            for (int i = 0; i < n; i++) {
+                txtVectorSolucion[i].setText("");
+            }
             JOptionPane.showMessageDialog(null, ex.getMessage());
         }
     }
 
-    private void btnSeleccionarEj(String[] sistemas) {
-        int opcion = cbEjemplos.getSelectedIndex();
-        if (opcion <= 0 || opcion > sistemas.length) {
-            JOptionPane.showMessageDialog(null, "Ingrese una opción válida");
-            return;
-        }
-        switch (opcion) {
-            case 1:
-                matrizActual = new Ejemplo2V().getMatriz();
-                break;
-            case 2:
-                matrizActual = new Ejemplo3V().getMatriz();
-                break;
-            case 3:
-                matrizActual = new Ejemplo4V().getMatriz();
-                break;
-            case 4:
-                matrizActual = new Ejemplo5V().getMatriz();
-                break;
-            default:
-                JOptionPane.showMessageDialog(null,"Matriz fuera de rango");
-        }
-
-        lbDescripcion.setText("<html>Sistema de " + sistemas[opcion - 1] + "<br>" + matrizActual.toString().replace("\n", "<br>") + "</html>");
-        if (!jac.estrictaDominante(matrizActual)) {
-            lbDescripcion.setText("No es estrictamente dominante");
-        }
-        int n = matrizActual.getN();
-        String[] actualizaColumn = new String[n+1];
-        actualizaColumn[0]="N";
-        for (int i = 0; i < n; i++) {
-            actualizaColumn[i + 1] = Matriz.INCOGNITAS[i];
-        }
-        modelo.setColumnIdentifiers(actualizaColumn);
-        modelo.setRowCount(0);
-        txtSolucion.setText("");
-    }
-
-    public ArrayList<String[]> formatoRetorno(ArrayList<double[]> tablaRetorno) {
-        ArrayList<String[]> tablaConFormato = new ArrayList<>();
-        for (double[] filaAux : tablaRetorno) {
-            String[] filaStrAux = new String[filaAux.length];
-            for (int j = 0; j < filaAux.length; j++) {
-                filaStrAux[j] = String.format("%.8f", filaAux[j]);
-            }
-            tablaConFormato.add(filaStrAux);
-        }
-        return tablaConFormato;
-    }
-
+    //Getter
     public JButton getBtnSalir() {
         return btnSalir;
+    }
+
+    private void actualizarPanelSistema(int n) {
+        panelSistema.removeAll();
+        panelSistema.setLayout(new GridLayout(n, 1, 0, 10));
+        txtSistemaCompleto = new JTextField[n][n+1];
+
+        for (int i = 0; i < n; i++) {
+            JPanel fila = new JPanel();
+            fila.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 0));
+            fila.setBackground(new Color(233, 235, 240));
+            for (int j = 0; j < n; j++) {
+                txtSistemaCompleto[i][j] = new JTextField(5);
+                txtSistemaCompleto[i][j].setPreferredSize(new Dimension(15, 20));
+                fila.add(txtSistemaCompleto[i][j]);
+                String operador = (j == n - 1) ? " = " : " + ";
+                fila.add(new JLabel(String.valueOf(Matriz.INCOGNITAS[j]) + operador));
+            }
+            txtSistemaCompleto[i][n] = new JTextField(5);
+            fila.add(txtSistemaCompleto[i][n]);
+            panelSistema.add(fila);
+        }
+
+        panelSistema.revalidate();
+        panelSistema.repaint();
+    }
+    private void actualizarPanelResultado(int n){
+        txtVectorSolucion = new JTextField[n];
+        panelResultado.removeAll();
+        panelResultado.add(lbResultado);
+        for(int i = 0; i < n; i++){
+            txtVectorSolucion[i] = new JTextField(5);
+            txtVectorSolucion[i].setPreferredSize(new Dimension(60, 25));
+            panelResultado.add(new JLabel(Matriz.INCOGNITAS[i]+" = "));
+            panelResultado.add(txtVectorSolucion[i]);
+        }
+        panelResultado.revalidate();
+        panelResultado.repaint();
+    }
+    private double[][] obtenerMatriz(){
+        double[][] matriz = new double[n][n + 1];
+        for(int i = 0; i < n; i++){
+            for (int j = 0; j < n; j++){
+                try {
+                    matriz[i][j] =  Double.parseDouble(txtSistemaCompleto[i][j].getText());
+                }catch (Exception e){
+                    JOptionPane.showMessageDialog(null,"Ingrese datos correctos");
+                    btnLimpiar();
+                    return null;
+                }
+            }
+            try {
+                matriz[i][n] =  Double.parseDouble(txtSistemaCompleto[i][n].getText());
+            }catch (Exception e){
+                JOptionPane.showMessageDialog(null,"Ingrese datos correctos");
+                btnLimpiar();
+                return null;
+            }
+        }
+
+        return matriz;
     }
 }
