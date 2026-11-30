@@ -9,7 +9,7 @@ import java.awt.BorderLayout;
 
 public class PruebaPaneles extends  JFrame{
 
-    PanelExplicacion panel = new PanelExplicacion();
+    PanelPrueba panel = new PanelPrueba();
 
     public PruebaPaneles(){
         setTitle("Metodos Numericos I");
